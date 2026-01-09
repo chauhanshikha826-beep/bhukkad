@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhukkad - Food Delivery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🍔 Bhukkad</h1>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for food...">
+                    <button id="searchBtn">Search</button>
+                </div>
+                <div class="filter-section">
+                    <select id="foodType" onchange="showFoodType()">
+                        <option value="">All Types</option>
+                        <option value="veg">Veg</option>
+                        <option value="non-veg">Non-Veg</option>
+                    </select>
+                    <div id="result"></div>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    <span class="cart-count" id="cartCount">0</span>
+                    🛒
+                </div>
+                <button class="invite-btn" id="inviteBtn" title="Invite Friends">👥 Invite</button>
+                <button class="login-btn" id="loginBtn" title="Login">🔐 Login</button>
+            </div>
+  
+
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-links">
+                <button class="nav-btn active" data-category="all">All</button>
+                <button class="nav-btn" data-category="burger">Burgers</button>
+                <button class="nav-btn" data-category="pizza">Pizza</button>
+                <button class="nav-btn" data-category="sushi">Sushi</button>
+                <button class="nav-btn" data-category="dessert">Desserts</button>
+                <button class="nav-btn" data-category="drinks">Drinks</button>
+            </div>
+        </div>
+       
+
+        
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Menu Section -->
+            <section class="menu-section">
+                <h2>Our Delicious Menu</h2>
+                <div class="menu-grid" id="menuGrid"></div>
+            </section>
+        </div>
+    </main>
+
+
+
+
+
+
+    
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Bhukkad</h2>
+                <button class="close-btn" id="closeLogin">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-container">
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Login</button>
+                    </form>
+
+                    <!-- Sign Up Form -->
+                    <form id="signupForm" class="auth-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPhone">Phone Number</label>
+                            <input type="tel" id="signupPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Create Account</button>
+                    </form>
+
+                    <!-- Toggle Form -->
+                    <div class="auth-toggle">
+                        <p id="toggleText">Don't have an account? <button type="button" id="toggleFormBtn" class="toggle-btn">Sign Up</button></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Bhukkad</h2>
+                <button class="close-btn" id="closeLogin">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-container">
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Login</button>
+                    </form>
+
+                    <!-- Sign Up Form -->
+                    <form id="signupForm" class="auth-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPhone">Phone Number</label>
+                            <input type="tel" id="signupPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Create Account</button>
+                    </form>
+
+                    <!-- Toggle Form -->
+                    <div class="auth-toggle">
+                        <p id="toggleText">Don't have an account? <button type="button" id="toggleFormBtn" class="toggle-btn">Sign Up</button></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invite Friends Modal -->
+    <div class="modal" id="inviteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>👥 Invite Friends to Bhukkad</h2>
+                <button class="close-btn" id="closeInvite">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="invite-container">
+                    <p class="invite-message">Get ₹100 OFF on your order when you invite a friend!</p>
+                    
+                    <div class="referral-code-section">
+                        <label>Your Referral Code:</label>
+                        <div class="code-display">
+                            <input type="text" id="referralCode" readonly>
+                            <button class="copy-btn" id="copyCodeBtn">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="invite-methods">
+                        <h3>Share with Friends</h3>
+                        <button class="share-btn whatsapp-btn" id="shareWhatsappBtn">📱 Share via WhatsApp</button>
+                        <button class="share-btn email-btn" id="shareEmailBtn">📧 Share via Email</button>
+                        <button class="share-btn copy-link-btn" id="copyLinkBtn">🔗 Copy Link</button>
+                    </div>
+
+                    <div class="invite-stats">
+                        <h3>Your Invitations</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number" id="friendsInvited">0</div>
+                                <div class="stat-label">Friends Invited</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="friendsJoined">0</div>
+                                <div class="stat-label">Friends Joined</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalSavings">₹0</div>
+                                <div class="stat-label">Your Savings</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems"></div>
+                <div class="empty-cart" id="emptyCart">
+                    <p>Your cart is empty</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-summary">
+                    <div class="discount-section">
+                        <div class="discount-input-group">
+                            <input type="text" id="discountCode" placeholder="Enter discount code" maxlength="20">
+                            <button id="applyDiscountBtn" class="apply-discount-btn">Apply</button>
+                        </div>
+                        <button id="quickDiscountBtn" class="quick-discount-btn">Get 70% OFF</button>
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row" id="discountRow" style="display: none; color: #4CAF50;">
+                        <span>Discount:</span>
+                        <span id="discount">-₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>gst (10%):</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-btn" id="closeCheckout">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="credit-card">Credit Card</option>
+                            <option value="debit-card">Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cash">Cash on Delivery</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="cancelCheckout">Cancel</button>
+                <button class="place-order-btn" id="placeOrderBtn">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p id="orderMessage">Your order will be delivered soon.</p>
+            <button class="continue-btn" id="continueShoppingBtn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+           
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
